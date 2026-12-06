@@ -346,11 +346,11 @@
     "id": "rufus",
     "name": "Rufus",
     "description": "一款免费、开源、轻量级的 USB 启动盘制作工具，可将 ISO 镜像快速写入U盘，用于系统安装、BIOS 刷写等场景。",
-    "officialUrl": "https://rufus.ie/",
+    "officialUrl": "https://rufus.ie/zh/",
     "iconUrl": "https://rufus.ie/favicon.ico",
     "installType": [
-      { "title": "官方网站", "url": "https://rufus.ie/downloads/" },
-      { "title": "GitHub Releases", "url": "https://github.com/pbatard/rufus/releases" }
+      { "title": "官方网站", "url": "https://rufus.ie/zh/#download" },
+      { "title": "GitHub Releases", "url": "https://github.com/pbatard/rufus/releases/latest" }
     ],
     "platforms": ["Windows"],
     "blogs": [],
