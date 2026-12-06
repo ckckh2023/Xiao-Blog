@@ -216,7 +216,7 @@
     "name": "Blender",
     "description": "一款免费开源的跨平台全功能 3D 创作套件，支持建模、雕刻、UV 展开、纹理绘制、粒子系统、物理模拟、渲染、动画、合成与视频编辑，覆盖整个 3D 制作流程，是独立艺术家和小型工作室的首选工具。",
     "officialUrl": "https://www.blender.org/",
-    "iconUrl": "https://www.blender.org/wp-content/themes/bthree/assets/icons/favicon.svg",
+    "iconUrl": "https://avatars.githubusercontent.com/u/52924476",
     "installType": [
       { "title": "官方网站下载", "url": "https://www.blender.org/download/" }
     ],
@@ -582,7 +582,7 @@
     "officialUrl": "https://uuyc.163.com/",
     "iconUrl": "https://uuyc.163.com/favicon.ico",
     "installType": [
-      { "title": "官方网站下载", "url": "https://uuyc.163.com/" },
+      { "title": "官方网站下载", "url": "https://uuyc.163.com/download/" },
       { "title": "官方网站下载（Linux 内测版本）", "url": "https://adl.netease.com/d/g/uuremote/c/Linux_test "}
     ],
     "platforms": ["Windows", "macOS", "Linux", "Android", "iOS"],
