@@ -6,22 +6,21 @@
 (function (global) {
   "use strict";
 
-  var SITE_BIRTH = new Date("2026-08-13T00:00:00+08:00").getTime();
-
+  const SITE_BIRTH = new Date("2026-08-13T00:00:00+08:00").getTime();
 
   function setNum(id, val) {
-    var el = document.getElementById(id);
+    const el = document.getElementById(id);
     if (el) el.textContent = val;
   }
 
   /* 运行天数 */
-  var days = Math.max(0, Math.floor((Date.now() - SITE_BIRTH) / 86400000));
+  const days = Math.max(0, Math.floor((Date.now() - SITE_BIRTH) / 86400000));
   setNum("stat-days", days);
 
   /* 最后更新时间 */
-  var updated = document.getElementById("stat-updated");
+  const updated = document.getElementById("stat-updated");
   if (updated && document.lastModified) {
-    var d = new Date(document.lastModified);
+    const d = new Date(document.lastModified);
     if (!isNaN(d.getTime())) {
       updated.textContent = d.getFullYear() + "-" +
         String(d.getMonth() + 1).padStart(2, "0") + "-" +
@@ -44,6 +43,6 @@
     setNum("stat-guestbook", (res[4] && res[4].list) ? res[4].list.length : 0);
   });
 
-  var em = document.getElementById("about-email");
+  const em = document.getElementById("about-email");
   if (em) em.href = "ma" + "ilto:" + "ckc" + "kh2023@wust.ed" + "u.cn";
 })(window);

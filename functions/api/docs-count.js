@@ -21,7 +21,7 @@ function json(data, status) {
 
 /* 递归统计叶子节点 */
 function countLeaves(list) {
-  var n = 0;
+  let n = 0;
   list.forEach(function (it) {
     if (it.children && it.children.length) n += countLeaves(it.children);
     else n++;
@@ -34,9 +34,9 @@ export async function onRequestGet(context) {
   if (!env || !env.ASSETS) return json({ ok: false, error: "ASSETS 未绑定" }, 500);
 
   try {
-    var resp = await env.ASSETS.fetch(new Request(SITE + DOCS + "DocsList.json"));
+    const resp = await env.ASSETS.fetch(new Request(SITE + DOCS + "DocsList.json"));
     if (!resp.ok) return json({ ok: false, error: "DocsList.json 不存在" }, 404);
-    var list = await resp.json();
+    const list = await resp.json();
     if (!Array.isArray(list)) return json({ ok: false, error: "DocsList 格式错误" }, 500);
 
     return json({ ok: true, count: countLeaves(list) });

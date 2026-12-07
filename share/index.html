@@ -77,14 +77,14 @@
        搜索仅作用于当前分类的数据集；
        侧边栏标签由当前分类下的项目按频次降序聚合；
        平台为固定清单，按 item.platforms 过滤。 */
-    var softwareList = [];
-    var otherList = [];
-    var loadedState = {}; /* 已加载完成的分类 */
-    var loadingState = {}; /* 加载中的分类 */
-    var filterState = { category: "software", platforms: [], tags: [], query: "", page: 1 };
-    var PLATFORMS = ["Windows", "macOS", "Linux", "Web", "Android", "iOS"];
-    var SHARE_PAGE_SIZE = 20;
-    var sharePager = null;
+    let softwareList = [];
+    let otherList = [];
+    const loadedState = {}; /* 已加载完成的分类 */
+    const loadingState = {}; /* 加载中的分类 */
+    const filterState = { category: "software", platforms: [], tags: [], query: "", page: 1 };
+    const PLATFORMS = ["Windows", "macOS", "Linux", "Web", "Android", "iOS"];
+    const SHARE_PAGE_SIZE = 20;
+    let sharePager = null;
 
     function loadCategory(cat) {
       return cat === "other" ? fetchOtherList() : fetchShareList();
@@ -97,7 +97,7 @@
         loadingState[cat] = loadCategory(cat).then(function (list) {
           if (list == null) {
             loadingState[cat] = null;
-            var box = document.getElementById("all-shares");
+            const box = document.getElementById("all-shares");
             if (box) box.innerHTML = '<div class="status-box">分享列表加载失败，请稍后重试。</div>';
             return false;
           }
@@ -116,10 +116,10 @@
 
     function matchShare(it, q) {
       if (!q) return true;
-      var ql = q.toLowerCase();
-      var fields = [it.id, it.name, it.description];
+      const ql = q.toLowerCase();
+      let fields = [it.id, it.name, it.description];
       if (Array.isArray(it.tags)) fields = fields.concat(it.tags);
-      for (var i = 0; i < fields.length; i++) {
+      for (let i = 0; i < fields.length; i++) {
         if (fields[i] && String(fields[i]).toLowerCase().indexOf(ql) !== -1) return true;
       }
       return false;
@@ -127,7 +127,7 @@
 
     /* 聚合标签统计频次 */
     function collectTags(list) {
-      var map = {};
+      const map = {};
       list.forEach(function (it) {
         if (Array.isArray(it.tags)) {
           it.tags.forEach(function (t) { map[t] = (map[t] || 0) + 1; });
@@ -141,9 +141,9 @@
     }
 
     function renderTagList() {
-      var tags = collectTags(getCurrentList());
-      var box = document.getElementById("share-tags");
-      var info = document.getElementById("share-tags-info");
+      const tags = collectTags(getCurrentList());
+      const box = document.getElementById("share-tags");
+      const info = document.getElementById("share-tags-info");
       if (filterState.tags.length) {
         info.innerHTML = '<span>已选 ' + filterState.tags.length + ' 个</span>' + '<button type="button" class="share-tags-clear" id="share-tags-clear">清空</button>';
         info.classList.add("visible");
@@ -157,26 +157,26 @@
         return;
       }
       box.innerHTML = tags.map(function (t) {
-        var active = filterState.tags.indexOf(t.tag) !== -1 ? " active" : "";
+        const active = filterState.tags.indexOf(t.tag) !== -1 ? " active" : "";
         return '<button class="share-tag-btn' + active + '" type="button" data-tag="' + Utils.escapeHTML(t.tag) + '">' + Utils.escapeHTML(t.tag) + "</button>";
       }).join("");
     }
 
     /* 渲染平台筛选按钮 */
     function renderPlatformList() {
-      var box = document.getElementById("share-platforms");
+      const box = document.getElementById("share-platforms");
       if (!box) return;
-      var icons = window.PLATFORM_ICONS || {};
+      const icons = window.PLATFORM_ICONS || {};
       box.innerHTML = PLATFORMS.map(function (p) {
-        var active = filterState.platforms.indexOf(p) !== -1 ? " active" : "";
-        var icon = icons[p] || "";
+        const active = filterState.platforms.indexOf(p) !== -1 ? " active" : "";
+        const icon = icons[p] || "";
         return '<button class="share-platform-btn' + active + '" type="button" ' + 'data-platform="' + p + '" title="' + p + '">' + icon + p + "</button>";
       }).join("");
     }
 
     /* 应用四级筛选并渲染卡片 */
     function applyFilter() {
-      var list = getCurrentList().slice();
+      let list = getCurrentList().slice();
       if (filterState.tags.length) {
         list = list.filter(function (it) {
           if (!Array.isArray(it.tags)) return false;
@@ -196,18 +196,18 @@
       if (filterState.query) {
         list = list.filter(function (it) { return matchShare(it, filterState.query); });
       }
-      var box = document.getElementById("all-shares");
+      const box = document.getElementById("all-shares");
       if (!list.length) {
         box.innerHTML = '<div class="status-box">' + (filterState.platforms.length || filterState.tags.length || filterState.query ? "未找到匹配的分享。" : "暂无分享。") + "</div>";
         if (sharePager) sharePager.destroy();
         return;
       }
-      var pages = Math.ceil(list.length / SHARE_PAGE_SIZE);
+      const pages = Math.ceil(list.length / SHARE_PAGE_SIZE);
       if (filterState.page > pages) filterState.page = 1;
-      var start = (filterState.page - 1) * SHARE_PAGE_SIZE;
+      const start = (filterState.page - 1) * SHARE_PAGE_SIZE;
       mountShareGrid("#all-shares", list.slice(start, start + SHARE_PAGE_SIZE), 2, filterState.query);
 
-      var holder = ensurePaginationHolder("#all-shares", "share-pagination");
+      const holder = ensurePaginationHolder("#all-shares", "share-pagination");
       if (!holder) return;
       if (pages > 1) {
         if (!sharePager) {
@@ -228,7 +228,7 @@
 
     /* URL 双映射同步 */
     function syncURL() {
-      var params = new URLSearchParams();
+      const params = new URLSearchParams();
       params.set("type", filterState.category);
       if (filterState.query) params.set("name", filterState.query);
       history.replaceState(null, "", location.pathname + "?" + params.toString() + location.hash);
@@ -237,15 +237,15 @@
       document.querySelectorAll(".share-toggle-btn").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-cat") === filterState.category);
       });
-      var indicator = document.getElementById("share-toggle-indicator");
+      const indicator = document.getElementById("share-toggle-indicator");
       if (indicator) indicator.classList.toggle("right", filterState.category === "other");
     }
 
     /* 分类切换条 */
     document.getElementById("share-toggle").addEventListener("click", function (e) {
-      var btn = e.target.closest(".share-toggle-btn");
+      const btn = e.target.closest(".share-toggle-btn");
       if (!btn) return;
-      var cat = btn.getAttribute("data-cat");
+      const cat = btn.getAttribute("data-cat");
       if (cat === filterState.category) return;
       filterState.category = cat;
       filterState.platforms = []; /* 切换分类时重置已选平台 */
@@ -266,10 +266,10 @@
 
     /* 标签点击与多选切换 */
     document.getElementById("share-tags").addEventListener("click", function (e) {
-      var btn = e.target.closest(".share-tag-btn");
+      const btn = e.target.closest(".share-tag-btn");
       if (!btn) return;
-      var tag = btn.getAttribute("data-tag");
-      var idx = filterState.tags.indexOf(tag);
+      const tag = btn.getAttribute("data-tag");
+      const idx = filterState.tags.indexOf(tag);
       if (idx === -1) filterState.tags.push(tag);
       else filterState.tags.splice(idx, 1);
       filterState.page = 1;
@@ -288,10 +288,10 @@
 
     /* 平台点击与多选切换 */
     document.getElementById("share-platforms").addEventListener("click", function (e) {
-      var btn = e.target.closest(".share-platform-btn");
+      const btn = e.target.closest(".share-platform-btn");
       if (!btn) return;
-      var p = btn.getAttribute("data-platform");
-      var idx = filterState.platforms.indexOf(p);
+      const p = btn.getAttribute("data-platform");
+      const idx = filterState.platforms.indexOf(p);
       if (idx === -1) filterState.platforms.push(p);
       else filterState.platforms.splice(idx, 1);
       filterState.page = 1;
@@ -303,25 +303,25 @@
     renderPlatformList();
 
     /* 加载当前分类数据源 */
-    var params = new URLSearchParams(location.search);
-    var initType = params.get("type");
-    var initName = (params.get("name") || "").trim();
+    const params = new URLSearchParams(location.search);
+    const initType = params.get("type");
+    const initName = (params.get("name") || "").trim();
     if (initType === "software" || initType === "other") filterState.category = initType;
     if (initName) filterState.query = initName;
     applyCategoryUI();
 
     /* 动态 canonical 与 og:url */
-    var canonURL = "https://xiao-blog.top/share/?type=" + filterState.category;
-    var canonicalEl = document.head.querySelector('link[rel="canonical"]');
+    const canonURL = "https://xiao-blog.top/share/?type=" + filterState.category;
+    const canonicalEl = document.head.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute("href", canonURL);
-    var ogUrlEl = document.head.querySelector('meta[property="og:url"]');
+    const ogUrlEl = document.head.querySelector('meta[property="og:url"]');
     if (ogUrlEl) ogUrlEl.setAttribute("content", canonURL);
 
     ensureLoaded(filterState.category).then(function (ok) {
       if (!ok) return;
       renderTagList();
       applyFilter();
-      var search = mountSearchBox("#share-search", {
+      const search = mountSearchBox("#share-search", {
         placeholder: "搜索工具…",
         onQuery: function (q) {
           filterState.query = q;

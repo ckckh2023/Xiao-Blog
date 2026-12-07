@@ -25,12 +25,12 @@ function json(data, status) {
 
 /* 解析 frontmatter */
 function parseFrontmatter(md) {
-  var m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(md);
+  const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(md);
   if (!m) return { date: null, body: md };
-  var fm = m[1];
-  var body = md.slice(m[0].length).replace(/^\r?\n/, "");
-  var date = null;
-  var dm = /^date:\s*(.+)$/m.exec(fm);
+  const fm = m[1];
+  const body = md.slice(m[0].length).replace(/^\r?\n/, "");
+  let date = null;
+  const dm = /^date:\s*(.+)$/m.exec(fm);
   if (dm) date = dm[1].trim().replace(/^["']|["']$/g, "");
   return { date: date, body: body };
 }
@@ -44,27 +44,27 @@ export async function onRequestGet(context) {
 
   if (!id) return json({ ok: false, error: "缺少 id 参数" }, 400);
 
-  var parts = [id];
+  const parts = [id];
   if (sub) parts.push(sub);
   if (sub2) parts.push(sub2);
 
-  for (var i = 0; i < parts.length; i++) {
-    if (!/^[A-Za-z0-9_\-]+$/.test(parts[i])) {
+  for (let i = 0; i < parts.length; i++) {
+    if (!/^[A-Za-z0-9_-]+$/.test(parts[i])) {
       return json({ ok: false, error: "非法 id 路径" }, 400);
     }
   }
 
-  var mdPath = DOCS + parts.map(encodeURIComponent).join("/") + "/index.md";
+  const mdPath = DOCS + parts.map(encodeURIComponent).join("/") + "/index.md";
 
   if (!env || !env.ASSETS) return json({ ok: false, error: "ASSETS 未绑定" }, 500);
 
   try {
-    var resp = await env.ASSETS.fetch(new Request(SITE + mdPath));
+    const resp = await env.ASSETS.fetch(new Request(SITE + mdPath));
     if (!resp.ok) return json({ ok: false, error: "文章不存在" }, 404);
 
-    var md = await resp.text();
-    var lastModified = resp.headers.get("last-modified") || "";
-    var fm = parseFrontmatter(md);
+    const md = await resp.text();
+    const lastModified = resp.headers.get("last-modified") || "";
+    const fm = parseFrontmatter(md);
 
     return json({
       ok: true,

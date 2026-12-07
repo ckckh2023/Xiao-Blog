@@ -6,23 +6,23 @@
 (function (global) {
   "use strict";
 
-  var utils = global.Utils;
-  var API_URL = "/api/guestbook";
+  const utils = global.Utils;
+  const API_URL = "/api/guestbook";
 
-  var wallBox = null;
-  var wallData = [];
-  var GB_PAGE_SIZE = 30;
-  var wallPage = 1;
-  var wallPager = null;
+  let wallBox = null;
+  let wallData = [];
+  const GB_PAGE_SIZE = 30;
+  let wallPage = 1;
+  let wallPager = null;
 
   /* ---------- 留言墙本地缓存 ---------- */
-  var GB_WALL_CACHE_KEY = "gb_wall";
-  var GB_WALL_CACHE_TTL = 24 * 60 * 60 * 1000;
+  const GB_WALL_CACHE_KEY = "gb_wall";
+  const GB_WALL_CACHE_TTL = 24 * 60 * 60 * 1000;
   function readWallCache() {
     try {
-      var raw = localStorage.getItem(GB_WALL_CACHE_KEY);
+      const raw = localStorage.getItem(GB_WALL_CACHE_KEY);
       if (!raw) return null;
-      var obj = JSON.parse(raw);
+      const obj = JSON.parse(raw);
       if (!obj || !Array.isArray(obj.list)) return null;
       if (Date.now() - (obj.t || 0) > GB_WALL_CACHE_TTL) return null;
       return obj.list;
@@ -35,12 +35,12 @@
   }
 
   /* 卡片渲染共享模块 */
-  var gbCard = global.GBCard;
+  const gbCard = global.GBCard;
 
   /* ---------- 留言墙渲染 ---------- */
   function mountWall(list, hasQuery, q) {
     if (!wallBox) return;
-    var items = list || [];
+    const items = list || [];
     if (!items.length) {
       wallBox.innerHTML = '<div class="status-box">' +
         (hasQuery ? "未找到匹配的留言。" : "还没有留言，在上方写下第一条吧。") +
@@ -53,18 +53,18 @@
   }
 
   /* ---------- 留言搜索 ---------- */
-  var wallQuery = "";
+  let wallQuery = "";
   function matchComment(c, q) {
     if (!q) return true;
-    var name = c.nickname || "";
-    var body = c.body || "";
+    const name = c.nickname || "";
+    const body = c.body || "";
     return String(name).toLowerCase().indexOf(q) !== -1 ||
            String(body).toLowerCase().indexOf(q) !== -1;
   }
   function applyWall() {
     if (!wallBox) return;
-    var q = wallQuery.toLowerCase().trim();
-    var list = wallData;
+    const q = wallQuery.toLowerCase().trim();
+    let list = wallData;
     if (q) list = wallData.filter(function (c) { return matchComment(c, q); });
     /* 按 id 倒序排列 */
     list = list.slice().sort(function (a, b) { return (b.id || 0) - (a.id || 0); });
@@ -74,12 +74,12 @@
       if (wallPager) wallPager.destroy();
       return;
     }
-    var pages = Math.ceil(list.length / GB_PAGE_SIZE);
+    const pages = Math.ceil(list.length / GB_PAGE_SIZE);
     if (wallPage > pages) wallPage = 1;
-    var start = (wallPage - 1) * GB_PAGE_SIZE;
+    const start = (wallPage - 1) * GB_PAGE_SIZE;
     mountWall(list.slice(start, start + GB_PAGE_SIZE), !!q, wallQuery);
 
-    var holder = ensurePaginationHolder("#guestbook-wall", "guestbook-pagination");
+    const holder = ensurePaginationHolder("#guestbook-wall", "guestbook-pagination");
     if (!holder) return;
     if (pages > 1) {
       if (!wallPager) {
@@ -104,9 +104,9 @@
   }
 
   /* ---------- 刷新按钮 ---------- */
-  var refreshCount = 0;
+  let refreshCount = 0;
   function setRefreshSpinning(on) {
-    var btn = document.getElementById("guestbook-refresh");
+    const btn = document.getElementById("guestbook-refresh");
     if (!btn) return;
     if (on) {
       refreshCount++;
@@ -129,7 +129,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     }).then(function (data) {
-      var list = (data && data.list) || [];
+      const list = (data && data.list) || [];
       setWall(list);
       writeWallCache(list);
     }).catch(function (err) {
@@ -142,10 +142,10 @@
 
   /* ---------- Markdown 工具栏插入辅助 ---------- */
   function insertMd(textarea, type) {
-    var start = textarea.selectionStart;
-    var end = textarea.selectionEnd;
-    var value = textarea.value;
-    var sel = value.slice(start, end);
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const value = textarea.value;
+    const sel = value.slice(start, end);
 
     function apply(nv, s, e) {
       textarea.value = nv;
@@ -155,20 +155,20 @@
     }
 
     if (type === "h1") {
-      var ls = value.lastIndexOf("\n", start - 1) + 1;
+      const ls = value.lastIndexOf("\n", start - 1) + 1;
       apply(value.slice(0, ls) + "### " + value.slice(ls), ls + 4 + (end - start), ls + 4 + (end - start));
     }
     else if (type === "bold") apply(value.slice(0, start) + "**" + sel + "**" + value.slice(end), start + 2, start + 2 + sel.length);
     else if (type === "italic") apply(value.slice(0, start) + "_" + sel + "_" + value.slice(end), start + 1, start + 1 + sel.length);
     else if (type === "quote") {
-      var ls = value.lastIndexOf("\n", start - 1) + 1;
+      const ls = value.lastIndexOf("\n", start - 1) + 1;
       apply(value.slice(0, ls) + "> " + value.slice(ls), ls + 2 + (end - start), ls + 2 + (end - start));
     }
     else if (type === "code") apply(value.slice(0, start) + "`" + sel + "`" + value.slice(end), start + 1, start + 1 + sel.length);
     else if (type === "link") {
       if (sel) {
-        var nv = value.slice(0, start) + "[" + sel + "](url)" + value.slice(end);
-        var up = start + 1 + sel.length + 2;
+        const nv = value.slice(0, start) + "[" + sel + "](url)" + value.slice(end);
+        const up = start + 1 + sel.length + 2;
         apply(nv, up, up + 3);
       }
       else apply(value.slice(0, start) + "[文本](url)" + value.slice(end), start + 1, start + 3);
@@ -177,20 +177,20 @@
 
   /* ---------- 发布表单 ---------- */
   function initForm() {
-    var form = document.getElementById("guestbook-form");
+    const form = document.getElementById("guestbook-form");
     if (!form) return;
-    var inputName = form.querySelector("#gb-input-name");
-    var inputQQ = form.querySelector("#gb-input-qq");
-    var inputBody = form.querySelector("#gb-input-body");
-    var btn = form.querySelector("#gb-submit");
-    var hint = form.querySelector("#gb-form-hint");
+    const inputName = form.querySelector("#gb-input-name");
+    const inputQQ = form.querySelector("#gb-input-qq");
+    const inputBody = form.querySelector("#gb-input-body");
+    const btn = form.querySelector("#gb-submit");
+    const hint = form.querySelector("#gb-form-hint");
     if (!inputName || !inputBody || !btn) return;
 
     /* Markdown 工具栏 */
-    var toolbar = form.querySelector(".gb-toolbar");
+    const toolbar = form.querySelector(".gb-toolbar");
     if (toolbar) {
       toolbar.addEventListener("click", function (e) {
-        var toolBtn = e.target.closest(".gb-tool");
+        const toolBtn = e.target.closest(".gb-tool");
         if (!toolBtn) return;
         e.preventDefault();
         insertMd(inputBody, toolBtn.getAttribute("data-md"));
@@ -219,15 +219,15 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var nickname = inputName.value.trim();
-      var body = inputBody.value.trim();
-      var qq = inputQQ ? inputQQ.value.trim() : "";
+      const nickname = inputName.value.trim();
+      const body = inputBody.value.trim();
+      const qq = inputQQ ? inputQQ.value.trim() : "";
 
       if (!nickname) { setHint("请填写昵称", true); inputName.focus(); return; }
       if (!qq) { setHint("请填写 QQ 号", true); inputQQ.focus(); return; }
       if (!body) { setHint("请填写留言内容", true); inputBody.focus(); return; }
 
-      var avatar = avatarFromQQ(qq);
+      const avatar = avatarFromQQ(qq);
       if (avatar === null) { setHint("QQ 号应为 5-11 位数字", true); inputQQ.focus(); return; }
 
       setLoading(true);
@@ -259,26 +259,26 @@
     });
 
     /* 预览留言 */
-    var previewBtn = document.getElementById("gb-preview");
+    const previewBtn = document.getElementById("gb-preview");
     if (previewBtn) {
       previewBtn.addEventListener("click", function () {
-        var nickname = inputName.value.trim() || "匿名";
-        var body = inputBody.value.trim();
-        var qq = inputQQ ? inputQQ.value.trim() : "";
-        var avatar = avatarFromQQ(qq);
+        const nickname = inputName.value.trim() || "匿名";
+        const body = inputBody.value.trim();
+        const qq = inputQQ ? inputQQ.value.trim() : "";
+        const avatar = avatarFromQQ(qq);
         if (!body) { setHint("请先填写留言内容再预览", true); inputBody.focus(); return; }
         setHint("");
-        var cardHTML = gbCard.gbCardHTML({
+        const cardHTML = gbCard.gbCardHTML({
           nickname: nickname,
           body: body,
           avatar: avatar,
           created_at: new Date().toISOString()
         });
-        var tmp = document.createElement("div");
+        const tmp = document.createElement("div");
         tmp.innerHTML = cardHTML;
-        var cardEl = tmp.firstElementChild;
-        var header = cardEl && cardEl.querySelector(".gb-header");
-        var bodyEl = cardEl && cardEl.querySelector(".gb-body");
+        const cardEl = tmp.firstElementChild;
+        const header = cardEl && cardEl.querySelector(".gb-header");
+        const bodyEl = cardEl && cardEl.querySelector(".gb-body");
         gbCard.openDialog(header ? header.outerHTML : "", bodyEl ? bodyEl.innerHTML : "");
       });
     }
@@ -287,11 +287,11 @@
   /* ---------- 初始化 ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     wallBox = document.getElementById("guestbook-wall");
-    var refreshBtn = document.getElementById("guestbook-refresh");
+    const refreshBtn = document.getElementById("guestbook-refresh");
     if (refreshBtn) refreshBtn.addEventListener("click", refreshWall);
 
     /* 优先用本地缓存渲染，再后台刷新 */
-    var cached = readWallCache();
+    const cached = readWallCache();
     if (cached) {
       setWall(cached);
     } else {

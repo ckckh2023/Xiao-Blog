@@ -6,8 +6,8 @@
 (function (global) {
   "use strict";
 
-  var utils = global.Utils;
-  var root = global.root;
+  const utils = global.Utils;
+  const root = global.root;
 
   /* 好友列表 */
   function fetchFriendList() {
@@ -26,13 +26,13 @@
      perRow:   每行列数
      头像缺失时以 ID 首字母占位，且头像加载失败时回退到首字母占位。*/
   function friendCardHTML(item, q) {
-    var id = item.id || "";
-    var initial = (id.charAt(0) || "?").toUpperCase();
-    var bio = highlight(item.bio, q);
-    var url = utils.escapeHTML(item.url || "#");
+    const id = item.id || "";
+    const initial = (id.charAt(0) || "?").toUpperCase();
+    const bio = highlight(item.bio, q);
+    const url = utils.escapeHTML(item.url || "#");
 
     /* 头像节点 */
-    var avatarNode;
+    let avatarNode;
     if (item.avatar) {
       avatarNode =
         '<img class="fc-avatar" src="' + utils.escapeHTML(item.avatar) + '" alt="' +
@@ -54,14 +54,14 @@
   }
 
   function mountFriendGrid(selector, list, perRow, q) {
-    var box = document.querySelector(selector);
+    const box = document.querySelector(selector);
     if (!box) return;
-    var items = list || [];
+    const items = list || [];
     if (!items.length) {
       box.innerHTML = '<div class="status-box">暂无好友。</div>';
       return;
     }
-    var cls = "friend-wall";
+    const cls = "friend-wall";
     box.innerHTML = '<div class="' + cls + '">' +
       items.map(function (it) { return friendCardHTML(it, q); }).join("") + "</div>";
   }

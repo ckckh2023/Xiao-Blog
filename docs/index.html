@@ -61,26 +61,26 @@
     renderSidebar(null);
 
     /* 渲染右侧文章列表 */
-    var allDocs = [];
+    let allDocs = [];
 
     function matchDoc(item, q) {
       if (!q) return true;
-      var ql = q.toLowerCase();
-      var fields = [item.title, item.id];
-      for (var i = 0; i < fields.length; i++) {
+      const ql = q.toLowerCase();
+      const fields = [item.title, item.id];
+      for (let i = 0; i < fields.length; i++) {
         if (fields[i] && String(fields[i]).toLowerCase().indexOf(ql) !== -1) return true;
       }
       return false;
     }
 
     function renderDocsIndex(list, hasQuery, q) {
-      var box = document.getElementById("docs-index-list");
+      const box = document.getElementById("docs-index-list");
       if (!list.length) {
         box.innerHTML = '<div class="status-box">' + (hasQuery ? "未找到匹配的文章。" : "暂无文章。") + "</div>";
         return;
       }
       box.innerHTML = list.map(function (item) {
-        var href = (item.children && item.children.length) ? docHref(firstLeafIds(item, [])) : docHref([item.id]);
+        const href = (item.children && item.children.length) ? docHref(firstLeafIds(item, [])) : docHref([item.id]);
         return '<a class="doc-item" href="' + href + '">' +
           '<span class="doc-title">' + highlight(item.title, q) + "</span>" +
           '<span class="doc-arrow">→</span>' +

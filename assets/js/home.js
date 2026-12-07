@@ -6,15 +6,15 @@
 (function (global) {
   "use strict";
 
-  var utils = global.Utils;
-  var root = global.root;
-  var GITHUB_API = global.GITHUB_API;
-  var GITHUB_AVATAR = global.GITHUB_AVATAR;
-  var GITHUB_HOME = global.GITHUB_HOME;
-  var fetchGitHubJSON = global.fetchGitHubJSON;
+  const utils = global.Utils;
+  const root = global.root;
+  const GITHUB_API = global.GITHUB_API;
+  const GITHUB_AVATAR = global.GITHUB_AVATAR;
+  const GITHUB_HOME = global.GITHUB_HOME;
+  const fetchGitHubJSON = global.fetchGitHubJSON;
 
   /* ---------- GitHub 用户信息 ---------- */
-  var FALLBACK_PROFILE = {
+  const FALLBACK_PROFILE = {
     name: "Xander Xiao",
     bio: "没招了没招了没招了",
     location: "China",
@@ -25,7 +25,7 @@
 
   /* 本地数据高优先级 */
   function fetchLocalProfile() {
-    var p = Object.assign({}, FALLBACK_PROFILE);
+    const p = Object.assign({}, FALLBACK_PROFILE);
     p.avatar = GITHUB_AVATAR;
     p.html_url = GITHUB_HOME;
     return Promise.resolve(p);
@@ -35,7 +35,7 @@
   /* GitHub API 更新 */
   function fetchGitHubProfile() {
     return fetchGitHubJSON(GITHUB_API, "profile").then(function (data) {
-      var p = {
+      const p = {
         name: data.name || FALLBACK_PROFILE.name,
         bio: data.bio || FALLBACK_PROFILE.bio,
         location: data.location || FALLBACK_PROFILE.location,
@@ -80,7 +80,7 @@
      list:     精选文档数组
      perRow:   每行列数 */
   function wikiCardHTML(item) {
-    var href = utils.escapeHTML(item.url || "#");
+    const href = utils.escapeHTML(item.url || "#");
     return '<article class="card wiki-card">' +
       '<div class="wc-title">' + utils.escapeHTML(item.title || "") + "</div>" +
       '<div class="wc-excerpt">' + utils.escapeHTML(item.excerpt || "") + "</div>" +
@@ -91,14 +91,14 @@
   }
 
   function mountWikiCards(selector, list, perRow, maxItems) {
-    var box = document.querySelector(selector);
+    const box = document.querySelector(selector);
     if (!box) return;
-    var items = (list || []).slice(0, maxItems || perRow || 2);
+    const items = (list || []).slice(0, maxItems || perRow || 2);
     if (!items.length) {
       box.innerHTML = '<div class="status-box">暂无精选文档。</div>';
       return;
     }
-    var cls = "project-grid project-grid-" + (perRow || 2);
+    const cls = "project-grid project-grid-" + (perRow || 2);
     box.innerHTML = '<div class="' + cls + '">' +
       items.map(wikiCardHTML).join("") + "</div>";
   }
@@ -119,9 +119,9 @@
      selector: 挂载点选择器
      list:     star.json 内容 */
   function mountGuestbookCards(selector, list) {
-    var box = document.querySelector(selector);
+    const box = document.querySelector(selector);
     if (!box) return;
-    var ids = (list || []).filter(function (n) { return typeof n === "number" && n > 0; });
+    const ids = (list || []).filter(function (n) { return typeof n === "number" && n > 0; });
     if (!ids.length) {
       box.innerHTML = '<div class="status-box">暂无精选留言。</div>';
       return;
@@ -131,7 +131,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     }).then(function (data) {
-      var valid = (data && data.list) || [];
+      const valid = (data && data.list) || [];
       if (!valid.length) {
         box.innerHTML = '<div class="status-box">精选留言加载失败，请稍后重试。</div>';
         return;

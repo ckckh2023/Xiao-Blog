@@ -6,9 +6,9 @@
    并以 GITHUB_TOKEN 作为密钥名放到 Cloudflare Pages 的变量与密钥来提高限额
    ============================================================*/
 
-var GITHUB_API_BASE = "https://api.github.com/";
-var CACHE_TTL = 3600; /* 1 小时 */
-var ALLOWED_PATH = /^(users\/ckckh2023(\/|$)|repos\/ckckh2023\/)/;
+const GITHUB_API_BASE = "https://api.github.com/";
+const CACHE_TTL = 3600; /* 1 小时 */
+const ALLOWED_PATH = /^(users\/ckckh2023(\/|$)|repos\/ckckh2023\/)/;
 
 function jsonResponse(data, etag, cacheStatus) {
   return new Response(JSON.stringify(data), {
@@ -23,26 +23,26 @@ function jsonResponse(data, etag, cacheStatus) {
 }
 
 export async function onRequestGet(context) {
-  var request = context.request;
-  var env = context.env;
-  var url = new URL(request.url);
-  var ghPath = url.pathname.replace(/^\/api\/github\/?/, "");
+  const request = context.request;
+  const env = context.env;
+  const url = new URL(request.url);
+  const ghPath = url.pathname.replace(/^\/api\/github\/?/, "");
   if (!ghPath) return new Response("Bad Request", { status: 400 });
   if (!ALLOWED_PATH.test(ghPath)) return new Response("Forbidden", { status: 403 });
-  var ghUrl = GITHUB_API_BASE + ghPath + (url.search || "");
-  var cacheKey = "gh:" + ghPath + (url.search || "");
+  const ghUrl = GITHUB_API_BASE + ghPath + (url.search || "");
+  const cacheKey = "gh:" + ghPath + (url.search || "");
 
-  var ghHeaders = {
+  const ghHeaders = {
     "User-Agent": "Xiao-Blog-Proxy",
     "Accept": "application/vnd.github+json"
   };
   if (env.GITHUB_TOKEN) ghHeaders["Authorization"] = "Bearer " + env.GITHUB_TOKEN;
 
   /* 查 KV 缓存 */
-  var cached = null;
+  let cached = null;
   if (env.GITHUB_CACHE) {
     try {
-      var raw = await env.GITHUB_CACHE.get(cacheKey);
+      const raw = await env.GITHUB_CACHE.get(cacheKey);
       if (raw) cached = JSON.parse(raw);
     } catch (e) {}
   }
@@ -53,7 +53,7 @@ export async function onRequestGet(context) {
   if (cached && cached.etag) ghHeaders["If-None-Match"] = cached.etag;
 
   try {
-    var ghRes = await fetch(ghUrl, { headers: ghHeaders });
+    const ghRes = await fetch(ghUrl, { headers: ghHeaders });
 
     if (ghRes.status === 304 && cached) {
       cached.t = Date.now();
@@ -66,8 +66,8 @@ export async function onRequestGet(context) {
       return new Response("GitHub API error: " + ghRes.status, { status: ghRes.status });
     }
 
-    var etag = ghRes.headers.get("ETag") || "";
-    var data = await ghRes.json();
+    const etag = ghRes.headers.get("ETag") || "";
+    const data = await ghRes.json();
     if (env.GITHUB_CACHE) await env.GITHUB_CACHE.put(cacheKey, JSON.stringify({ t: Date.now(), etag: etag, d: data }));
     return jsonResponse(data, etag, "MISS");
   }

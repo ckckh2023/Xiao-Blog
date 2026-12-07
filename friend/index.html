@@ -48,38 +48,38 @@
   <script src="/assets/js/friend.js"></script>
   <script>
     /* 全部好友：从 /friend/FriendList.json 加载 */
-    var allFriends = [];
-    var friendFiltered = [];
-    var friendQuery = "";
-    var friendPage = 1;
-    var friendPager = null;
-    var FRIEND_PAGE_SIZE = 10;
+    let allFriends = [];
+    let friendFiltered = [];
+    let friendQuery = "";
+    let friendPage = 1;
+    let friendPager = null;
+    const FRIEND_PAGE_SIZE = 10;
 
     function matchFriend(it, q) {
       if (!q) return true;
-      var ql = q.toLowerCase();
-      var fields = [it.id, it.bio];
-      for (var i = 0; i < fields.length; i++) {
+      const ql = q.toLowerCase();
+      const fields = [it.id, it.bio];
+      for (let i = 0; i < fields.length; i++) {
         if (fields[i] && String(fields[i]).toLowerCase().indexOf(ql) !== -1) return true;
       }
       return false;
     }
 
     function applyFriends() {
-      var box = document.getElementById("all-friends");
-      var q = friendQuery;
+      const box = document.getElementById("all-friends");
+      const q = friendQuery;
       friendFiltered = allFriends.filter(function (it) { return matchFriend(it, q); });
       if (!friendFiltered.length) {
         box.innerHTML = '<div class="status-box">' + (q ? "未找到匹配的好友。" : "暂无好友。") + "</div>";
         if (friendPager) { friendPager.destroy(); }
         return;
       }
-      var pages = Math.ceil(friendFiltered.length / FRIEND_PAGE_SIZE);
+      const pages = Math.ceil(friendFiltered.length / FRIEND_PAGE_SIZE);
       if (friendPage > pages) friendPage = 1;
-      var start = (friendPage - 1) * FRIEND_PAGE_SIZE;
+      const start = (friendPage - 1) * FRIEND_PAGE_SIZE;
       mountFriendGrid("#all-friends", friendFiltered.slice(start, start + FRIEND_PAGE_SIZE), 2, q);
 
-      var holder = ensurePaginationHolder("#all-friends", "friend-pagination");
+      const holder = ensurePaginationHolder("#all-friends", "friend-pagination");
       if (!holder) return;
       if (pages > 1) {
         if (!friendPager) {

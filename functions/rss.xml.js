@@ -9,7 +9,7 @@ const AVATAR = SITE + "/assets/icons/head.jpg";
 const SITE_TITLE = "ckckh2023 的博客";
 
 function docHref(ids) {
-  var url = DOCS + "article?id=" + encodeURIComponent(ids[0]);
+  let url = DOCS + "article?id=" + encodeURIComponent(ids[0]);
   if (ids[1]) url += "&sub=" + encodeURIComponent(ids[1]);
   if (ids[2]) url += "&sub2=" + encodeURIComponent(ids[2]);
   return url;
@@ -21,8 +21,8 @@ function docMdPath(ids) {
 
 function walk(list, ids, titles, nodes) {
   list.forEach(function (it) {
-    var childIds = ids.concat([it.id]);
-    var childTitles = titles.concat([it.title]);
+    const childIds = ids.concat([it.id]);
+    const childTitles = titles.concat([it.title]);
     if (it.children && it.children.length) walk(it.children, childIds, childTitles, nodes);
     else nodes.push({ ids: childIds, title: childTitles.join(" - ") });
   });
@@ -49,13 +49,13 @@ function stripMD(s) {
 }
 
 function extractSummary(md, max) {
-  var lines = String(md).split(/\r?\n/);
-  var buf = "";
-  for (var i = 0; i < lines.length; i++) {
-    var raw = lines[i].trim();
+  const lines = String(md).split(/\r?\n/);
+  let buf = "";
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i].trim();
     if (!raw) continue;
     if (/^(-{3,}|\*{3,}|_{3,})$/.test(raw)) continue;
-    var clean = stripMD(raw).trim();
+    const clean = stripMD(raw).trim();
     if (!clean) continue;
     if (buf) buf += " ";
     buf += clean;
@@ -66,20 +66,20 @@ function extractSummary(md, max) {
 }
 
 export async function onRequestGet(context) {
-  var env = context.env;
-  var list = [];
+  const env = context.env;
+  let list = [];
   if (env && env.ASSETS) {
     try {
-      var resp = await env.ASSETS.fetch(new Request(SITE + DOCS + "DocsList.json"));
+      const resp = await env.ASSETS.fetch(new Request(SITE + DOCS + "DocsList.json"));
       if (resp.ok) list = await resp.json();
     }
     catch (e) {}
   }
 
-  var nodes = [];
+  const nodes = [];
   walk(list, [], [], nodes);
 
-  var fetched = await Promise.all(
+  const fetched = await Promise.all(
     nodes.map(function (n) {
       if (!env || !env.ASSETS) return Promise.resolve(null);
       return env.ASSETS
@@ -93,9 +93,9 @@ export async function onRequestGet(context) {
         .catch(function () { return null; });
     })
   );
-  var items = fetched.filter(function (n) { return n !== null; });
+  const items = fetched.filter(function (n) { return n !== null; });
 
-  var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n';
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n';
   xml += "    <title>" + escapeXML(SITE_TITLE) + "</title>\n";
   xml += "    <link>" + SITE + "</link>\n";
   xml += "    <description>" + escapeXML("记录学习与开发经验，分享实用工具与资源") + "</description>\n";
@@ -107,7 +107,7 @@ export async function onRequestGet(context) {
   xml += "      <link>" + SITE + "</link>\n";
   xml += "    </image>\n";
   items.forEach(function (it) {
-    var url = SITE + docHref(it.ids);
+    const url = SITE + docHref(it.ids);
     xml += "    <item>\n";
     xml += "      <title>" + escapeXML(it.title) + "</title>\n";
     xml += "      <link>" + escapeXML(url) + "</link>\n";

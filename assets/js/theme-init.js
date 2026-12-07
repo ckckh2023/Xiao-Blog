@@ -2,19 +2,19 @@
    theme-init.js - 主题初始化逻辑
    ============================================================ */
 (function () {
-  var MODE_KEY = "theme-mode";
-  var LEGACY_KEYS = ["theme", "theme-ts"];
+  const MODE_KEY = "theme-mode";
+  const LEGACY_KEYS = ["theme", "theme-ts"];
 
   function getMode() {
     try {
-      var m = localStorage.getItem(MODE_KEY);
+      const m = localStorage.getItem(MODE_KEY);
       if (m === "auto" || m === "light" || m === "dark") return m;
-      var hasLegacy = false;
-      for (var i = 0; i < LEGACY_KEYS.length; i++) {
+      let hasLegacy = false;
+      for (let i = 0; i < LEGACY_KEYS.length; i++) {
         if (localStorage.getItem(LEGACY_KEYS[i]) !== null) { hasLegacy = true; break; }
       }
       if (hasLegacy) {
-        for (var j = 0; j < LEGACY_KEYS.length; j++) localStorage.removeItem(LEGACY_KEYS[j]);
+        for (let j = 0; j < LEGACY_KEYS.length; j++) localStorage.removeItem(LEGACY_KEYS[j]);
         localStorage.setItem(MODE_KEY, "auto");
       }
       return "auto";
@@ -34,7 +34,7 @@
   }
 
   function applyMode(mode) {
-    var root = document.documentElement;
+    const root = document.documentElement;
     root.setAttribute("data-theme-mode", mode);
     root.setAttribute("data-theme", resolveTheme(mode));
   }
@@ -43,8 +43,8 @@
     applyMode(getMode());
 
     if (window.matchMedia) {
-      var mql = window.matchMedia("(prefers-color-scheme: dark)");
-      var onChange = function (e) {
+      const mql = window.matchMedia("(prefers-color-scheme: dark)");
+      const onChange = function (e) {
         if (getMode() !== "auto") return;
         document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
       };
