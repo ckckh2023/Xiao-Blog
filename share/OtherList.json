@@ -496,22 +496,6 @@
     "tags": ["音视频", "开发工具", "跨平台"]
   },
   {
-    "id": "manim",
-    "name": "Manim",
-    "description": "3Blue1Brown 出品的 Python 程序化动画引擎，专注于制作解释性数学视频，通过编写 Python 代码即可精确控制每个几何元素与变换，渲染出高质量的数学动画和教学视频。",
-    "officialUrl": null,
-    "iconUrl": "https://3b1b.github.io/manim/_static/transparent_graph.png",
-    "installType": [],
-    "platforms": ["Windows", "macOS", "Linux"],
-    "blogs": [
-      { "title": "Manim 官方文档", "url": "https://3b1b.github.io/manim/" },
-      { "title": "Manim 第三方中文文档", "url": "https://docs.manim.org.cn/" }
-    ],
-    "status": "active",
-    "repoUrl": "https://github.com/3b1b/manim",
-    "tags": ["Python", "动画制作", "开发工具"]
-  },
-  {
     "id": "fluent-steam-lua",
     "name": "Fluent Steam Lua",
     "description": "基于 WPF + Fluent Design 开发的现代化轻量级 Steam Lua 入库管理工具，支持已入库游戏封面与中文名展示、按 AppId 或游戏名搜索入库、DLC 清单查询与一键补全、从正版账号提取 Lua 清单/成就文件/Manifest、风灵月影修改器管理、内核安装/更新/卸载、云存档重定向以及免 Steam 启动。仅供研究与教育目的，请遵守当地法律与平台服务条款。",
@@ -559,6 +543,37 @@
     "status": "unkonwn",
     "repoUrl": "https://github.com/ful1e5/Bibata_Cursor",
     "tags": ["系统美化", "跨平台"]
+  },
+  {
+    "id": "vive-tool",
+    "name": "ViVeTool",
+    "description": "一款开源的 Windows 隐藏功能管理工具，基于 C# 编写的命令行程序，通过调用 Windows 10 build 18963 及更高版本新增的功能控制 API，查询、启用或禁用系统中隐藏的实验性与未公开功能。",
+    "officialUrl": null,
+    "iconUrl": "https://avatars.githubusercontent.com/u/13197516",
+    "installType": [
+      { "title": "GitHub Releases", "url": "https://github.com/thebookisclosed/ViVe/releases/latest" }
+    ],
+    "platforms": ["Windows"],
+    "blogs": [],
+    "status": "active",
+    "repoUrl": "https://github.com/thebookisclosed/ViVe",
+    "tags": ["系统工具", "功能管理"]
+  },
+  {
+    "id": "manim",
+    "name": "Manim",
+    "description": "3Blue1Brown 出品的 Python 程序化动画引擎，专注于制作解释性数学视频，通过编写 Python 代码即可精确控制每个几何元素与变换，渲染出高质量的数学动画和教学视频。",
+    "officialUrl": null,
+    "iconUrl": "https://3b1b.github.io/manim/_static/transparent_graph.png",
+    "installType": [],
+    "platforms": ["Windows", "macOS", "Linux"],
+    "blogs": [
+      { "title": "Manim 官方文档", "url": "https://3b1b.github.io/manim/" },
+      { "title": "Manim 第三方中文文档", "url": "https://docs.manim.org.cn/" }
+    ],
+    "status": "active",
+    "repoUrl": "https://github.com/3b1b/manim",
+    "tags": ["Python", "动画制作", "开发工具"]
   },
   {
     "id": "open-vsx",

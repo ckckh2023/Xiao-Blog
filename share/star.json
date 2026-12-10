@@ -56,9 +56,7 @@
     "officialUrl": "https://www.deepseek.com/harness/",
     "iconUrl": "https://fe-static.deepseek.com/platform/favicon.svg",
     "installType": [
-      { "title": "官方桌面版", "url": "https://www.deepseek.com/harness/" },
-      { "title": "社区桌面版", "url": "https://www.dshdesktop.cn/" },
-      { "title": "社区桌面版（GitHub Releases）", "url": "https://github.com/anywhere-labs/deepseek-harness-desktop/releases" }
+      { "title": "官方桌面版", "url": "https://www.deepseek.com/harness/" }
     ],
     "platforms": ["Windows", "macOS", "Linux"],
     "blogs": [
