@@ -51,15 +51,14 @@
     "id": "electron",
     "name": "Electron",
     "description": "一个使用 JavaScript、HTML 和 CSS 构建跨平台桌面应用的开源框架，由 GitHub 与开源社区共同维护，融合 Chromium 渲染引擎与 Node.js 运行时，让 Web 技术栈也能直接打包为原生桌面应用。",
-    "officialUrl": "https://www.electronjs.org/",
+    "officialUrl": "https://www.electronjs.org/zh/",
     "iconUrl": "https://www.electronjs.org/assets/img/logo.svg",
     "installType": [
-      { "title": "GitHub Releases", "url": "https://github.com/electron/electron/releases" }
+      { "title": "GitHub Releases", "url": "https://github.com/electron/electron/releases/latest" }
     ],
     "platforms": ["Windows", "macOS", "Linux"],
     "blogs": [
-      { "title": "Electron 官方文档", "url": "https://www.electronjs.org/docs" },
-      { "title": "Electron 第三方资源合集", "url": "https://github.com/sindresorhus/awesome-electron" }
+      { "title": "Electron 官方中文文档", "url": "https://www.electronjs.org/zh/docs/latest/" }
     ],
     "status": "active",
     "repoUrl": "https://github.com/electron/electron",
@@ -145,11 +144,13 @@
     "officialUrl": "https://www.python.org/",
     "iconUrl": "https://www.python.org/static/favicon.ico",
     "installType": [
-      { "title": "MSIX 安装包", "url": "https://www.python.org/ftp/python/pymanager/python-manager-26.3.msix" },
-      { "title": "MSI 安装包", "url": "https://www.python.org/ftp/python/pymanager/python-manager-26.3.msi" }
+      { "title": "官方网站下载", "url": "https://www.python.org/downloads/"},
+      { "title": "官方网站下载（MSIX 安装包）", "url": "https://www.python.org/ftp/python/pymanager/python-manager-26.5.msix" },
+      { "title": "官方网站下载（MSI 安装包）", "url": "https://www.python.org/ftp/python/pymanager/python-manager-26.5.msi" }
     ],
     "platforms": ["Windows"],
     "blogs": [
+      { "title": "官方 Release 文档", "url": "https://www.python.org/downloads/release/pymanager-265/" },
       { "title": "本站官方文档", "url": "https://xiao-blog.top/docs/article?id=python-guide&sub=version-isolation&sub2=windows-isolation" }
     ],
     "status": "active",
@@ -160,10 +161,10 @@
     "id": "tampermonkey",
     "name": "篡改猴",
     "description": "全球用户量最大的用户脚本管理器，支持 Chrome、Edge、Firefox、Safari 等主流浏览器，可一键安装并自动更新 Greasy Fork 等站点的脚本，为网页添加各类脚本功能。",
-    "officialUrl": "https://www.tampermonkey.net/",
+    "officialUrl": "https://www.tampermonkey.net/?locale=zh",
     "iconUrl": "https://www.tampermonkey.net/images/icon48.png",
     "installType": [
-      { "title": "官方网站（可自动匹配浏览器）", "url": "https://www.tampermonkey.net/" },
+      { "title": "官方网站下载", "url": "https://www.tampermonkey.net/?locale=zh" },
       { "title": "Chrome 插件商店", "url": "https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo" },
       { "title": "Edge 插件商店", "url": "https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd" },
       { "title": "Firefox 附加组件", "url": "https://addons.mozilla.org/firefox/addon/tampermonkey/" }
@@ -181,10 +182,10 @@
     "name": "沉浸式翻译插件",
     "description": "一款开源的浏览器双语翻译插件，将外文网页渲染为中英对照的沉浸式阅读模式，支持 PDF 文档、视频字幕、社交平台等场景的划词与全文翻译，浏览外文站点与阅读 GitHub 技术文档必备。",
     "officialUrl": "https://www.immersivetranslate.net/",
-    "iconUrl": "https://www.tudingai.com/wp-content/uploads/2024/10/1728808727-%E6%B2%89%E6%B5%B8%E5%BC%8F%E7%BF%BB%E8%AF%91.png",
+    "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAhGVYSWZNTQAqAAAACAAFARIAAwAAAAEAAQAAARoABQAAAAEAAABKARsABQAAAAEAAABSASgAAwAAAAEAAgAAh2kABAAAAAEAAABaAAAAAAAAAEgAAAABAAAASAAAAAEAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAQKADAAQAAAABAAAAQAAAAAC1ay+zAAAACXBIWXMAAAsTAAALEwEAmpwYAAABWWlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNi4wLjAiPgogICA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPgogICAgICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgICAgICAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyI+CiAgICAgICAgIDx0aWZmOk9yaWVudGF0aW9uPjE8L3RpZmY6T3JpZW50YXRpb24+CiAgICAgIDwvcmRmOkRlc2NyaXB0aW9uPgogICA8L3JkZjpSREY+CjwveDp4bXBtZXRhPgoZXuEHAAARI0lEQVR4AeVba5Ac1XX+ume6Z/YtaSX0XD1WD9BbQja2AxGWRYyEZaQUMoYoNkXKVXG5lFQqDuX8SH7E5SKO7fxJUklcFacqqaJiC8c2CQYbsCsBEgvQYgMSSCwLSOiB0GOl1c57pjvfd7t7d3Y0j96VfljKqeqZ7tv3cc6553zn3tPdFkLyAQuf2Wdbj95bGdz+N6npidJneWsX4K/hvYUWkIrqXgv/5LlAno+R/4OA/aPhivO95U/+YcH/zL4EHr3X4z1WkdAkH75lhadnPvXN+yzL+uY0p22BxzuFShlFr6I6qnrNkORJ2Qm4iSRsnl8o5Y7bvv/QjB8/9F0KYUke1vF5AgpvyD+746//drrbtjdTLqLol0umDtXHuzquRfLItEdJfddKOh1JF8PF3N/NfPzLf8ByyU7BaPb8N8L3pjr3DheypZJX0ZQ7LE+aOvy5RkmyJSWLZJJsklETzXLfuLwEO0+z70l1/Jsq0B4otB8ahe5eTyTL98vTU+3O+ULm/ll0BysAvOJbrp1cIC2xRuJ6ErlWFvp9xbETiaJXPj5ccZfZQnsBXrFSLl3vwksZklH4JpklO83d2yW0FyTWamvK14kIVtmD92sYPRgAPF98ebuoAGuNQh3p6iA9+/XPFdUfrHZ6U4qHGcwU/br82AVPMltrbPK7UHGeF1duAY4N/2gWHd/4NKbt+wLQy7VTkX3bLbrW7TjHVVOfZQVrGywUayn6Bbu+QuRXT5ky7E0zkL55OZJzZ8LZugL+UI6BSNLVIRXrXhCtm/+rORWMNC2qUX91hqhfpPWPFkJcK9WvMIVS+r1/Mo/kh/pgpVzTgbO6D/7pBhYg4ctk4/184Hy6bnSIyyKR6q0MvCeG2WchcK1WlmW4aP5DDLhKJAW8U0ZyzcKxDp3Fc2CtbwNKmuI6xPKub38WzpK58Ev0yWZe6HnwRnMovfs+ij87hPI/DcJa1wG0UwQqZ6oQfvUUwBWEtcKF0z93TNLEzGlI3HIDKgMfwJpGq2AdQ5q5bBnWoi64qxbDSsZbeiR6e+AsmoP22zcg/9uDyHz9CfgnsrBmp7n1mZoSro4LUCB/pAT7lplIzp4eCMkZk2DJjbSI92iyyZqhZO6MDn4hiBioUAC2aX5QgapDSm9cjmn/8CDs9TPpEnQjt6Z/U6v1z9Ra1fYrUDpVQPLmBYH/m7AnCYlbNxEHLpDp4HJiS8oT4QUSZMVudbCT0E18Kiwxoxs9X703sIBcA6yZOOJlV1fuArJqzq5/pARn3ZJgAJWFAsu/7U2dE3FAi6O2JLyjo8gfOBK4TSsMkDXRpUxIpYItKswogW7R8ZVtuLTju7A30/oKCunx6coUIEEZSPxzeSQ+NwepDcuCkSW8ZoqMJnq74e5Zj/ze52HvmAlcKgXKoRKstI3M7/+AQEYMUBv1V0uhIsG6iQ/PQccXPgF3eZ/pW0oQpTbdiNznF6Py0mlY06uwpravOtdTdwGZfQf1R4H813Lo/NMdsNMcXLNbg+YduzcjsWc+/APDQCfbyF8lGLHDWtoBa06KZsxD/7WHynX0OKg8fxIjW/4ZxaETwRhyNWENFeFuXQX/Va45tFaYBE2uttb4ZiHCWWcs9vad42ovje7/ehDujQvNrExY9YVWYHek0fNXe5D8/I3wvncO/mAmmG31JeJ6IM5hLWgH5iaRfeTZoJ1RdGAiySUMud0Uh11Nhlq7gDrUbPPwzxaYYcvB6k8heddiuA+vRPrDN8HuYKzXbNTMvGFEZbSKRE8npv35fSjsHELhuddR+umgWdRYq1xY89leym0VynIMnQx5lVfeR+Vihn1yHWAktmB3so/ZzOFEoTamFporIBReguNUEYmdfXD/ZCXcjcvgzJ81PoTMvtmqTPdCBaXWLYWOyp5LKB56F8Xn3kDp8SFmZSjccgqkvloRN+5ROIyqMo9JHnQVo33UiP/NFaBZHy4ieccitO/ZDLOyc6qaKCabgTl4K4qsw2AEJ3xaF9puXWuO8oPnkXvmZRT+8QCs3hggpuHqDTk52Q3HzTFAu7tns0htWUXkZYyX8BTaZ8rQzKjidiRYKwVE942lkHvGcdMPy5OzZ6B92y2AYnnc/kJL8WVZJPNfTynmbuOfqumsU4kx1d7Whdx3noeXKSB18zIk5/SOKz8cPDbTqi9+pQQit/j1RjIoHj6G/GMHgB6yE/VZhx1TZBoxhLrK2VJfiQBIzbXxf1WIbwrNFaB+ZAWnc8j+zhPIrW0j+PUjtZk4wDV8YnqXeAiYbjVzEU6QPz/PtPtbx1HYf4RgeATef56H9aE2mj/zB4oIkqEeiR+5JXeQ+ZcOI7V2CbwCl+ApB4UXD9OqeL9R23r9qfrZHd9qrS51qswOd2/+iRz8N4qwt3TDuXM50ts3wV06v0H3YbFmlQqqXBhF7ukBFH/6OrwnTwNdtIJ+hjatJ8rEE4FbrQBmzRAWhv0YPph4MQsoWZP2EUVaxXxuilpLM4HXeAqobqJNjcJino8OyIR/rIz2R7aj41Mfra41fh7OfPHN93Dpj/fB2z8SLI27aMISSFvlRkxTOH+Ia4aLnFqHY1KJfsaDvZZK6yFYSmki6UcW2GjbbSrV/2nuAvXaaFCTTuOYy7tg3cSd7Y7HYP08hfYtG4MwZoCOjSUgz8snz2Jkz79ymerA3jrDKK/lml37i5M5tD28Fc7qRZxhDqqcA/+z3/4ZKq/TbaTEsbjfSIv1hBgvm7wCorYaL8z32TtnIfu1p0x819rfCK4Z0UEa/ZefB76tWWPa7DIzN7WqfiTocAGJ27j2v/s3qm4Ep979WYxu2QfrbipTEekKqHkYjNOxTJx+6r+QQeGXg0ELzbwOUvnkGZR/wOxNPxc5dJuWwquRgPdADqm71usKfpntNE6YC0it7Ye9qzeeMk0PjX+uXAHqm8htrUih9OrRYCTNfKiA0tAprv2Z9IjcojEvYVv+UVH25i6kmPQQmV2f2mvdQUXYXe1wP72aYEx8cMP9hKk5+Z+rpADuyGa7KA+cMHm7wPQD8y8deo/oTE/TDMYhzT6Tn86ulSbhMeZONW3Tt65mFCD7oaJrbse+nJwCJJPCkkKiDjJrSLIxOem/MIzyqbNBGWdM8b78MhUwL4zvwZ3mv7KerI/05jVBvUhvxq1YFFqSs3gukrv74Z9iOkxRaYoUXwEag4jrH7wEf+Ai/Bd5KERFY0vg4QpKgyfGWCmfPg/vBSpEaB3HAgR+Z5lc2b0QzrIFQT+hwMaqNJYUor54nvrkOviv6LlDfDHGmAtP4kUBDawVGhcs7lduYR6PzeiP/rlR7uSOBFZB5Vj9dINXjwHbP0IGLZSGTlJJfOK+gh0wEdSSZP4DBL8/WxtkiqPNFvvKPjMAd/1SJGcxLRZahcAwexcjgSKLrCAsbzlOVYV4qiPQ+K+NInXfzej+vW3o2nMHuu7/BLr33o3E7YuChxvsVJmb8v7j8LI0S1LplaOwllbHalNc/0dK1t7jNoHfirAOCym8ngdkfuvfUWD+MCBKSpewuzvg3r0G/uGpg2E8BUi5FzQgkw4k7eKUkBTZXVx+5sIVmUNFHeO+4fEXkPvFQZSfHoLVxzbRis20aPBjwC8LZyfBL1pLhFNaeHWIjSwUnz0ShERFg8gKblvFLJWupzD94r8BO5cX0+r9cNVlWVzDh77py0wjP+VS1FrYhvzDz2N05/eDcs1sHN4EfqMe0rdH4MdGEpRUePo1WNx7VP7jKEpvnzRlUaeuAcMlgRVOAQzjK0BCSJgaMq8VRALqvrCAiU57s1LYNZUbXY6BXx8c5h0CCgYrHf+AlvQu7AVcSHGmC/u56xNJYSFGGDD85dTAMC6LwaB1fiPZJ9zSpkT5+bo3J9QMLmT+LxP8tq+rAr/gVv6ZX8H7nzPwDl0EzpRQ+Mv9qJzjuRQQzohSbLbAkI/b6k1SnRHHiuJFgbHql58E83R5eewSdSDw+1gnEy7Bys8IZwTk/qevF+nvfJLPEAimogKFjPxdbbUyNGC4GoW/+F9YG3sC5ZvKrX8mp4A6M1qnqPWo1TU0+4dH4e7dSPAj8xIuFF7V2rduqq49fq6BVS9URuo2KsDdP3Y9XrH52eRcYGy6a8QeK28+WN27EmKkgtTHI/CrqSUBtfDR/9g560RjhgDs8hFc8p7Jg2F8BWjPEYa+8dF5xhmcMgn8znHbu5vpdj3uEkURRUIbwYNigycsCii6FxZEYHgnV4aTBMN43HMcPXXxzo9GHHA2gtPkinl8JJWHxYedkyYDfsw6V4Nf1IkU0eiQ1ehe5AL6J7kCw218QDoJMIzHtWZ+Ppe5b5wKZkWDh76XvnUN8l8aQOXRE7B/k6FPJOUEPJlLc602ig6aVZHuC/w+IvALV36hIApvWvpWTl+khdH0wrFMO9OWlsPMUNsdG5CcNyu4z371pMjdSSz46i9gbSCeKGHTguIpQPv9G/hI6sljKH3xAzh9swMhKZmdTqHna/djtP8plB5jQuSCUJqjVjMt4UfJzJI0rM5wY6TZP0Lw+9IGJGaG4Bcqrjh4HKN37oO9mtklLo5Mf9WCyBoPjsD7xkX0PLS7+g4MGDoEw8saTag2dhFPAapuZsxD7scvwfnijqCD0ASVHu/58j0of44vMGW4IKmdfq4c9SZI5u+fQuXguUAJbKvdY+rja4O+qqwm/9wh2Axn1k1UgN7/qUOJld0o/eRtlB8YRvIGmn0osNs/z4Bh+b+Pw5rVehseDwPEABmxVnai+PUBk5OXDwb7AWomnG0x4iyZx2Nu1cFrviylp8fJj/YDb1JBzCUI/JK7F5gnTkY+KZhKUeq89PgbzCFwjzHKLaQWVPUOjukPMA038KZpbuSvBsOX4q0M4ytAw0gJ6zox+kc/ROHQO0GqSoxLAQa15eOXHyanp/bCEqa3FTn8/Rm427jt5eM2KdIPsaH42tvwnrpg3iBpasXad2xs5zOGg8EbZnKzkAIwJB7FAMPJKcCYKQVgevvS7z6CzE9eNGAUvNtDBrR5qXNEb4GZf+KJT3BSzi/9Me7kSMr5RW97mI3Phhg7SO05+CSp8v33UHon3CCFm6fEtE64uxkSY+QM42NAqF2ThxfDi9uRfeAJFO75FVI7N9DE+2BzYCtZ2yW1Jn9nZrd8hFFkIf1Su0rOePkk8YAgiiKTJny5UlZVfvJdmBch4myhZTVzHOLSQBANqkzGOzvClzfIS2hZEfu1/5N/MlTdg3yZ+Xt/gO/q9SXNLhAdRHm5BA0i8g5LC54LRfijfAegO7xPE/aztIS+jsD8paQTGQIkmeZ5LOIw5mHJxWLwHiIjjBlTr+2cZ9kMN1B2k+6sMzu+led88n1hqW8K7wtTOJMc1awq7uq/llQUPVJTak0MmYM/Ajidq45emdGM6Twuqa7yAOaJVdhQ1xovGuuyvvixFEflFBRU9ZhrJ5bz9XG15uUkSQJHT2cERKEfTuhFvcoqVDcaQaOprDqvX095Ezqqc6H+1E5jK2NtiNfVY4Wl43++zy9kLMp8jC38gynb+G39gDveqvVZJJQEqz6azWp1vdYjNK4xYezG1cI7Xoqf00l2wfaPbPkcXbBls+ulAgMR3Z7SUHZ9UamPCvVdHQMcHfL6JsnIjykdySzZbfM5Kb+o1EeFfM+GbmC+J7xOtWBRRN+TrPqKVLLb+pZW38/pi8reNB/h8Lu669ESjEyUTTJKVn1CK9k13VHU/X/56ayQgOg3/vG0viL1qj6e5veEfIGTD0KuMYzkjDMqJrjvGv94mub/kKydIoffDFkEQ13x2kQRmoRMQ19UXijlHxgpFX6Y98qDWjCo3rVE4plxflAySBbJJOFl9pJVMkue/wNQ+A7QP+LC4QAAAABJRU5ErkJggg==",
     "installType": [
-      { "title": "官方网站", "url": "https://www.immersivetranslate.net/zip-install" },
-      { "title": "GitHub Releases", "url": "https://github.com/immersive-translate/immersive-translate/releases/" }
+      { "title": "官方网站下载", "url": "https://www.immersivetranslate.net/zip-install" },
+      { "title": "GitHub Releases", "url": "https://github.com/immersive-translate/immersive-translate/releases/latest" }
     ],
     "platforms": ["Web"],
     "blogs": [],
@@ -313,10 +314,10 @@
     "id": "geek",
     "name": "Geek Uninstaller",
     "description": "一款专为 Windows 设计的免费、绿色、轻量级软件卸载工具，能够彻底卸载应用程序并深度清理残留的文件与注册表项，有效解决软件卸载不净的问题。",
-    "officialUrl": "https://geekuninstaller.com",
+    "officialUrl": "https://geekuninstaller.com/zh",
     "iconUrl": "https://geekuninstaller.com/favicon.ico",
     "installType": [
-      { "title": "官方网站", "url": "https://geekuninstaller.com/download" }
+      { "title": "官方网站下载", "url": "https://geekuninstaller.com/zh/download" }
     ],
     "platforms": ["Windows"],
     "blogs": [],

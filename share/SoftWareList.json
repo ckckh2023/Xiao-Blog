@@ -509,7 +509,7 @@
     "officialUrl": null,
     "iconUrl": "https://ts1.tc.mm.bing.net/th/id/OIP-C.omzEcTOiLNQobZ6VojoA6AAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
     "installType": [
-      { "title": "GitHub Releases", "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases" },
+      { "title": "GitHub Releases", "url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/latest" },
       { "title": "F-Droid", "url": "https://f-droid.org/packages/com.github.metacubex.clash.meta/" }
     ],
     "platforms": ["Android"],
@@ -530,7 +530,7 @@
     ],
     "platforms": ["Windows", "macOS", "Linux"],
     "blogs": [
-      { "title": "PowerShell官方文档", "url": "https://learn.microsoft.com/zh-cn/powershell/scripting/install/install-powershell" },
+      { "title": "PowerShell 官方文档", "url": "https://learn.microsoft.com/zh-cn/powershell/scripting/install/install-powershell" },
       { "title": "本站官方文档", "url": "https://xiao-blog.top/docs/article?id=ai-agent&sub=windows-agent-prompt" }
     ],
     "status": "active",
@@ -542,7 +542,7 @@
     "name": "OpenAI Codex",
     "description": "OpenAI 官方推出的编码智能体，以 Rust 编写的开源命令行工具为核心，可在终端中直接读写代码库、执行命令并提交改动，同时提供 VS Code / Cursor / Windsurf 扩展、桌面应用与云端并行任务等多种形态。",
     "officialUrl": "https://chatgpt.com/codex",
-    "iconUrl": "https://avatars.githubusercontent.com/u/14957082?s=200&v=4",
+    "iconUrl": "https://avatars.githubusercontent.com/u/14957082",
     "installType": [
       { "title": "Npm Package", "url": "https://www.npmjs.com/package/@openai/codex" },
       { "title": "GitHub Releases", "url": "https://github.com/openai/codex/releases/latest" },
@@ -604,7 +604,7 @@
     ],
     "platforms": ["Windows", "macOS", "Linux", "Web", "Android", "iOS"],
     "blogs": [
-      { "title": "RustDesk 官方文档", "url": "https://rustdesk.com/docs/zh-cn/" }
+      { "title": "RustDesk 官方中文文档", "url": "https://rustdesk.com/docs/zh-cn/" }
     ],
     "status": "active",
     "repoUrl": "https://github.com/rustdesk/rustdesk",
@@ -672,9 +672,7 @@
       { "title": "GitHub Releases", "url": "https://github.com/owu/wsl-dashboard/releases/latest" }
     ],
     "platforms": ["Windows"],
-    "blogs": [
-      { "title": "WSL Dashboard官方文档", "url": "https://github.com/owu/wsl-dashboard/blob/main/manual/README_zh_CN.md" }
-    ],
+    "blogs": [],
     "status": "active",
     "repoUrl": "https://github.com/owu/wsl-dashboard",
     "tags": ["系统工具", "开发工具"]
