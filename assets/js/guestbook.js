@@ -214,7 +214,7 @@
     function avatarFromQQ(qq) {
       if (!qq) return "";
       if (!/^\d{5,11}$/.test(qq)) return null;
-      return "https://q1.qlogo.cn/g?b=qq&nk=" + qq + "&s=640";
+      return "https://q1.qlogo.cn/g?b=qq&nk=" + qq + "&s=100";
     }
 
     form.addEventListener("submit", function (e) {
