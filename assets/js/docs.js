@@ -16,7 +16,7 @@
   /* ---------- SEO 元数据 ---------- */
   const SITE_ORIGIN = "https://xiao-blog.top";
   const SITE_AUTHOR = "ckckh2023";
-  const SITE_AVATAR = "https://xiao-blog.top/assets/icons/head.jpg";
+  const SITE_AVATAR = "https://xiao-blog.top/assets/icons/head-high-definition.jpg";
 
   function setMetaAttr(selector, attr, value) {
     const el = document.head.querySelector(selector);
