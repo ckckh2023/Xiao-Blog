@@ -22,6 +22,8 @@
   font-weight: 700;
   color: var(--text);
   margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 .about-lead {
   font-size: 15px;
