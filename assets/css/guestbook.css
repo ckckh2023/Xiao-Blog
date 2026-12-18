@@ -302,7 +302,10 @@
 /* 留言正文弹窗 */
 .gb-dialog-mask {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -319,7 +322,8 @@
 }
 .gb-dialog {
   position: relative;
-  width: min(560px, 100%);
+  width: 100%;
+  max-width: 560px;
   max-height: 80vh;
   display: flex;
   flex-direction: column;
