@@ -152,7 +152,7 @@
   function handleMulti(arr, title) {
     if (!Array.isArray(arr) || !arr.length) return;
     if (arr.length === 1) {
-      window.open(arr[0].url, "_blank", "noopener");
+      window.open(arr[0].url, "_blank");
       return;
     }
     openSelectDialog(title, arr);
